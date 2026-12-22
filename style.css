@@ -1,0 +1,353 @@
+/* GulagGourmet: Young Serif, Schwarz auf Vintage-Papier */
+:root {
+  --schwarz: #000;
+  --weiss: #fff;
+  --papier: #f3e6c4;
+  --linie: rgba(0, 0, 0, 0.25);
+  --breite: 1180px;
+  --abstand: clamp(3.5rem, 8vw, 7rem);
+  --teiler: clamp(32px, 7vw, 96px);
+  --strich: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--schwarz);
+  background: var(--papier);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 { font-weight: 400; line-height: 1.2; margin: 0; text-wrap: balance; }
+h1, h2 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0; }
+
+a { color: inherit; }
+
+.innen {
+  width: min(100% - 2.5rem, var(--breite));
+  margin-inline: auto;
+}
+
+.papier {
+  background: var(--papier) url("bilder/hintergrund-vintage-hell.jpg") center / cover;
+}
+
+.sektion { padding-block: var(--abstand); }
+
+/* Sektions-Teiler: schräge Kante mit Strich, die Sektion liegt über der nächsten */
+.sektion { position: relative; }
+.sektion > .innen { position: relative; z-index: 1; }
+.teiler { position: relative; padding-bottom: calc(var(--abstand) + var(--teiler)); }
+.teiler::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--teiler) + var(--strich));
+  background: var(--weiss);
+  pointer-events: none;
+  z-index: 2;
+}
+/* Spitze der nächsten Sektion ragt bei 75% nach oben */
+.teiler.auf { clip-path: polygon(0 0, 100% 0, 100% 100%, 75% calc(100% - var(--teiler)), 0 100%); }
+.teiler.auf::after { clip-path: polygon(0 100%, 75% var(--strich), 100% 100%, 100% calc(100% - var(--strich)), 75% 0, 0 calc(100% - var(--strich))); }
+/* Spitze dieser Sektion ragt bei 25% nach unten */
+.teiler.ab { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--teiler)), 25% 100%, 0 calc(100% - var(--teiler))); }
+.teiler.ab::after { clip-path: polygon(0 var(--strich), 25% 100%, 100% var(--strich), 100% 0, 25% calc(100% - var(--strich)), 0 0); }
+.start .sektion { margin-top: calc(-1 * var(--teiler)); padding-top: calc(var(--abstand) + var(--teiler)); }
+.hero { z-index: 5; padding-bottom: 0; }
+#herstellung { z-index: 4; }
+#produkte { z-index: 3; }
+#tshirt { z-index: 2; }
+
+/* Kopf */
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem);
+}
+.kopf .logo img { width: clamp(150px, 20vw, 230px); }
+.kopf nav { display: flex; gap: 0.5rem; }
+.kopf nav a {
+  text-decoration: none;
+  padding: 0.35rem 0.9rem;
+  background: var(--papier);
+  border: 1px solid var(--schwarz);
+}
+.kopf nav a:hover, .kopf nav a:focus-visible { background: var(--schwarz); color: var(--papier); }
+
+/* Hero */
+.hero { position: relative; }
+.hero > img {
+  width: 100%;
+  height: min(100vh, 74vw);
+  min-height: 320px;
+  object-fit: cover;
+}
+.hero .kopf { position: absolute; inset: 0 0 auto 0; z-index: 1; }
+
+/* Herstellung */
+.schritte {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  counter-reset: schritt;
+}
+.schritte li { counter-increment: schritt; }
+.schritte img {
+  height: 190px;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+}
+.schritte h3::before {
+  content: counter(schritt) ".";
+  display: block;
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.schritte h3 {
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--schwarz);
+}
+.schritte p + p { margin-top: 0.8rem; }
+
+/* Produkte */
+.produkte {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.produkt { text-align: center; }
+.produkt .bild {
+  display: block;
+  height: clamp(260px, 34vw, 420px);
+  margin-bottom: 1.8rem;
+}
+.produkt .bild img { height: 100%; width: 100%; object-fit: contain; }
+.produkt .preis { margin: 0.6rem 0 1.4rem; }
+
+.knopf {
+  display: inline-block;
+  font: inherit;
+  text-decoration: none;
+  color: var(--papier);
+  background: var(--schwarz);
+  border: 1px solid var(--schwarz);
+  padding: 0.7rem 1.6rem;
+  cursor: pointer;
+}
+.knopf:hover, .knopf:focus-visible { background: transparent; color: var(--schwarz); }
+.knopf.hell { color: var(--schwarz); background: var(--papier); border-color: var(--papier); }
+.knopf.hell:hover, .knopf.hell:focus-visible { background: transparent; color: var(--papier); }
+
+/* T-Shirt */
+.tshirt .innen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.tshirt img { width: min(100%, 520px); margin-inline: auto; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35)); }
+.tshirt h2 { margin-bottom: 1.6rem; }
+
+/* Kontakt */
+.kontakt .innen { max-width: 640px; }
+.kontakt h2 { margin-bottom: 2rem; }
+.kontakt label { display: block; margin-bottom: 1.2rem; }
+.kontakt label span { display: block; margin-bottom: 0.35rem; }
+.kontakt input, .kontakt textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--schwarz);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--schwarz);
+  border-radius: 0;
+  padding: 0.6rem 0.8rem;
+}
+.kontakt textarea { min-height: 9rem; resize: vertical; }
+:focus-visible { outline: 3px solid #c22a12; outline-offset: 2px; }
+
+/* Fuss */
+.fuss {
+  background: var(--papier);
+  border-top: 1px solid var(--linie);
+  padding-block: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Shop */
+.seite { min-height: 100vh; display: flex; flex-direction: column; }
+.seite main { flex: 1; }
+.seite .kopf { border-bottom: 1px solid var(--linie); }
+.seite .fuss { background: transparent; }
+.shop-titel { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.shop-liste {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.shop-liste a { text-decoration: none; display: block; }
+.shop-liste img { aspect-ratio: 1; width: 100%; object-fit: contain; margin-bottom: 1rem; }
+.shop-liste a:hover h3, .shop-liste a:focus-visible h3 { text-decoration: underline; }
+.shop-liste h3 { font-size: 1.2rem; }
+
+.detail {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.galerie { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.galerie img { width: 100%; }
+.galerie img:first-child { grid-column: 1 / -1; }
+.galerie.frei img { max-height: 520px; object-fit: contain; }
+.detail .preis { font-size: 1.45rem; margin: 0.6rem 0 1.6rem; }
+.detail .text { margin-top: 2rem; }
+.detail .text p + p, .detail .text ul { margin-top: 0.9rem; }
+.detail .text ul { padding-left: 1.2rem; }
+.zurueck { display: inline-block; margin-bottom: 2rem; }
+
+@media (max-width: 900px) {
+  .schritte, .shop-liste { grid-template-columns: repeat(2, 1fr); }
+  .detail { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .schritte, .produkte, .tshirt .innen { grid-template-columns: 1fr; }
+  .tshirt .innen { text-align: center; }
+  .kopf nav a { padding: 0.45rem 0.7rem; font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Startseite: Fusszeile liegt auf dem Papier der Kontaktsektion */
+.start .kontakt { padding-bottom: calc(var(--abstand) + 5.5rem); }
+.start .fuss { position: relative; z-index: 1; margin-top: -5.5rem; background: transparent; }
+
+/* T-Shirt-Sektion: Text links, Shirt rechts (am Handy bleibt das Shirt oben) */
+@media (min-width: 601px) {
+  .tshirt img { order: 2; }
+  .tshirt .innen > div { text-align: right; }
+}
+
+/* Leicht variiertes Papier für Produkte, T-Shirt und Kontakt */
+#produkte {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("bilder/hintergrund-vintage-hell-kontakt.jpg");
+  background-position: center, right top;
+}
+#tshirt {
+  background-image: linear-gradient(rgba(176, 120, 40, 0.13), rgba(176, 120, 40, 0.13)), url("bilder/hintergrund-vintage-hell.jpg");
+  background-size: cover, 135% 135%;
+  background-position: center, left bottom;
+}
+#kontakt {
+  background-image: linear-gradient(rgba(120, 80, 30, 0.07), rgba(120, 80, 30, 0.07)), url("bilder/hintergrund-vintage-hell-kontakt.jpg");
+  background-size: cover, 150% 150%;
+  background-position: center, left top;
+}
+
+/* Fusszeile mit Rechtslinks */
+.fuss-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.fuss-zeile nav { display: flex; gap: 1.2rem; }
+@media (max-width: 600px) {
+  .start .kontakt { padding-bottom: calc(var(--abstand) + 11rem); }
+  .start .fuss { margin-top: -11rem; min-height: 11rem; }
+}
+
+/* Rechtstexte */
+.recht { max-width: 46rem; }
+.recht h1 { margin-bottom: 1.5rem; }
+.recht h2 { font-size: 1.3rem; margin: 2.2rem 0 0.6rem; }
+.recht p + p, .recht ul { margin-top: 0.8rem; }
+.recht ul { padding-left: 1.2rem; }
+.recht li + li { margin-top: 0.5rem; }
+.recht .stand { margin-top: 2.5rem; font-size: 0.9rem; }
+.offen { background: #ffe14d; padding: 0 0.2em; }
+
+/* Tippflächen: mindestens rund 44px hoch */
+.fuss-zeile nav a, .zurueck { display: inline-block; padding-block: 0.6rem; }
+.zurueck { margin-bottom: 1.2rem; }
+.fuss-zeile { align-items: center; }
+
+@media (max-width: 360px) {
+  .kopf .logo img { width: 118px; }
+}
+
+/* Handy: Titelbild höher, Ausschnitt auf die Flasche */
+@media (max-width: 600px) {
+  .hero > img { height: 68vh; height: 68svh; min-height: 420px; object-position: 72% center; }
+}
+
+/* Herstellung: 2 x 2 schon auf schmalen Laptop-Breiten */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .schritte { grid-template-columns: repeat(2, 1fr); row-gap: clamp(2.5rem, 5vw, 4rem); }
+  .schritte img { height: 240px; }
+}
+
+/* Herstellungsbilder: optischer Ausgleich, das massige Fass etwas kleiner */
+.schritte li:nth-child(3) img { padding-block: 12px; }
+
+/* Herstellung: Nummer und Titel mittig unter dem Bild, Fliesstext bleibt linksbündig */
+.schritte h3 { text-align: center; }
+
+/* ---------- Feinschliff ---------- */
+
+/* Leitsatz der Startseite als typografisches Statement */
+#herstellung h1 {
+  font-size: clamp(1.9rem, 1.1rem + 3.2vw, 3.4rem);
+  line-height: 1.12;
+  max-width: 21ch;
+}
+
+/* Produkte: Name unter dem Leitwort, Bild reagiert auf den Zeiger */
+.produkt .name { margin-top: 0.5rem; }
+.produkt .preis { margin-top: 0.15rem; }
+.produkt .bild img, .shop-liste img { transition: transform 0.25s ease-out; }
+.produkt .bild:hover img, .produkt .bild:focus-visible img,
+.shop-liste a:hover img, .shop-liste a:focus-visible img { transform: scale(1.04) rotate(-1.5deg); }
+.mehr { margin-top: clamp(2.5rem, 5vw, 4rem); text-align: center; }
+.mehr a { display: inline-block; padding-block: 0.6rem; }
+
+/* Kontakt */
+.kontakt h2 { margin-bottom: 0.6rem; }
+.kontakt .einleitung { margin-bottom: 2rem; }
+.kontakt .hinweis { margin-top: 0.8rem; font-size: 0.85rem; }
+
+/* Shop: Fotos mit weissem Grund wie aufgezogene Abzüge, Farben bleiben echt */
+.galerie img[src$=".jpg"], .shop-liste img[src$=".jpg"] { background: var(--weiss); border: 1px solid var(--schwarz); }
+.shop-liste a { text-align: center; }
+.shop-liste img { padding: 6%; }
+.galerie.zwei img { grid-column: 1 / -1; }
+.detail > div:last-child { position: sticky; top: 2rem; }
+.detail .knopf { min-width: 12rem; text-align: center; }
+
+@media (max-width: 900px) {
+  .detail > div:last-child { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .produkt .bild img, .shop-liste img { transition: none; }
+}
+
+/* Handy und Tablet: Produktbilder als wischbare Reihe, damit Preis und Knopf früh sichtbar sind */
+@media (max-width: 900px) {
+  .galerie { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+  .galerie img { flex: 0 0 84%; width: 84%; height: 52svh; max-height: 420px; object-fit: contain; scroll-snap-align: center; }
+  .galerie img:only-child { flex-basis: 100%; width: 100%; }
+}
