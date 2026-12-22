@@ -351,3 +351,7 @@ a { color: inherit; }
   .galerie img { flex: 0 0 84%; width: 84%; height: 52svh; max-height: 420px; object-fit: contain; scroll-snap-align: center; }
   .galerie img:only-child { flex-basis: 100%; width: 100%; }
 }
+
+/* Solange nur ein Produkt angeboten wird: mittig statt in der linken Spalte */
+.produkt:only-child { grid-column: 1 / -1; }
+.shop-liste a:only-child { grid-column: 1 / -1; max-width: 22rem; margin-inline: auto; }
