@@ -355,3 +355,6 @@ a { color: inherit; }
 /* Solange nur ein Produkt angeboten wird: mittig statt in der linken Spalte */
 .produkt:only-child { grid-column: 1 / -1; }
 .shop-liste a:only-child { grid-column: 1 / -1; max-width: 22rem; margin-inline: auto; }
+
+/* Versandhinweis direkt unter dem Preis */
+.detail .versand { margin: -1.3rem 0 1.6rem; font-size: 0.9rem; }
